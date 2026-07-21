@@ -1,0 +1,164 @@
+/* ================================
+   Light Theme
+================================ */
+
+:root {
+  /* Base */
+
+  --background: var(--gray-50);
+  --foreground: var(--gray-900);
+
+  /* Cards & Popovers */
+
+  --card: #ffffff;
+  --card-foreground: var(--gray-900);
+
+  --popover: #ffffff;
+  --popover-foreground: var(--gray-900);
+
+  /* Brand */
+
+  --primary: var(--blue-500);
+  --primary-foreground: #ffffff;
+
+  --primary-hover: var(--blue-600);
+
+  /* Secondary */
+
+  --secondary: var(--gray-100);
+  --secondary-foreground: var(--gray-900);
+
+  /* Muted */
+
+  --muted: var(--gray-500);
+  --muted-background: var(--gray-100);
+
+  /* Borders */
+
+  --border: var(--gray-200);
+  --input: var(--gray-200);
+
+  /* Focus */
+
+  --ring: var(--blue-500);
+
+  /* Status */
+
+  --success: var(--green);
+  --warning: var(--amber);
+  --destructive: var(--red);
+
+  /* Misc */
+
+  --radius: 16px;
+}
+
+/* ================================
+   Dark Theme
+================================ */
+
+.dark {
+  /* Base */
+
+  --background: var(--gray-950);
+  --foreground: var(--gray-50);
+
+  /* Cards */
+
+  --card: var(--gray-900);
+  --card-foreground: var(--gray-50);
+
+  /* Popovers */
+
+  --popover: var(--gray-900);
+  --popover-foreground: var(--gray-50);
+
+  /* Brand */
+
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+
+  --primary-hover: #60a5fa;
+
+  /* Secondary */
+
+  --secondary: var(--gray-800);
+  --secondary-foreground: var(--gray-50);
+
+  /* Muted */
+
+  --muted: var(--gray-400);
+  --muted-background: var(--gray-900);
+
+  /* Borders */
+
+  --border: var(--gray-800);
+  --input: var(--gray-800);
+
+  /* Focus */
+
+  --ring: #60a5fa;
+
+  /* Status */
+
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --destructive: #ef4444;
+}
+
+/* ================================
+   Tailwind Theme Tokens
+================================ */
+
+@theme {
+  /* Base */
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Cards */
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  /* Popovers */
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Brand */
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-hover: var(--primary-hover);
+
+  /* Secondary */
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  /* Muted */
+
+  --color-muted: var(--muted);
+  --color-muted-background: var(--muted-background);
+
+  /* Borders */
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+
+  /* Focus */
+
+  --color-ring: var(--ring);
+
+  /* Status */
+
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+
+  /* Radius */
+
+  --radius: var(--radius);
+}

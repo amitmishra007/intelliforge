@@ -1,0 +1,69 @@
+/* ==========================================================
+   IntelliForge Utilities
+========================================================== */
+
+/* Layout */
+
+.container-page {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-page {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-page {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container-page {
+    padding-inline: 3rem;
+  }
+}
+
+/* Glass */
+
+.glass {
+  background: color-mix(in srgb, var(--background) 75%, transparent);
+  backdrop-filter: blur(20px);
+}
+
+/* Hairline Border */
+
+.border-subtle {
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+/* Text */
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Glass surfaces */
+
+.glass {
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+.glass-strong {
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
