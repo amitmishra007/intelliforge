@@ -33,7 +33,7 @@ export default function RootLayout({
       <body className="min-h-full bg-background text-foreground">
         <Navbar />
 
-        <main className="flex-1 pt-18">{children}</main>
+        <main className="flex-1">{children}</main>
       </body>
     </html>
   );

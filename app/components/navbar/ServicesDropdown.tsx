@@ -48,84 +48,119 @@ export default function ServicesDropdown() {
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
-      {/* Trigger */}
+      {/* ================= Trigger ================= */}
 
       <button
         type="button"
-        onClick={() => setOpen(!open)}
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
         className="
           group
           relative
           flex
           items-center
           gap-2
+          overflow-hidden
           rounded-full
           px-5
           py-2.5
           text-[15px]
           font-medium
           tracking-[-0.01em]
-          text-foreground/70
-          transition-default
-          hover:text-foreground
+          text-slate-600
+          transition-all
+          duration-500
+          hover:text-slate-900
         "
-        aria-expanded={open}
       >
-        {/* Hover layer */}
+        {/* Glass background */}
 
         <span
           className="
             absolute
             inset-0
             rounded-full
-            bg-primary/10
             opacity-0
-            scale-90
-            backdrop-blur-sm
-            transition-default
-            group-hover:scale-100
+            transition-all
+            duration-500
             group-hover:opacity-100
           "
+          style={{
+            background:
+              "linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.35))",
+            backdropFilter: "blur(16px)",
+            border: "1px solid rgba(255,255,255,.45)",
+            boxShadow:
+              "0 10px 28px rgba(15,23,42,.08), inset 0 1px 0 rgba(255,255,255,.8)",
+          }}
         />
 
+        {/* Gold ambient glow */}
+
+        <span
+          className="
+            absolute
+            left-1/2
+            bottom-0
+            h-8
+            w-14
+            -translate-x-1/2
+            rounded-full
+            opacity-0
+            blur-2xl
+            transition-all
+            duration-500
+            group-hover:opacity-100
+          "
+          style={{
+            background: "rgba(212,175,55,.35)",
+          }}
+        />
+
+        {/* Gloss line */}
+
+        <span className="absolute left-3 right-3 top-0 h-px rounded-full bg-white/80 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
         <Layers3
+          strokeWidth={1.8}
           className="
             relative
             z-10
             h-4
             w-4
-            transition-transform
+            text-amber-600
+            transition-all
             duration-300
             group-hover:-translate-y-0.5
+            group-hover:rotate-6
           "
-          strokeWidth={1.8}
         />
 
         <span className="relative z-10">Services</span>
 
         <ChevronDown
+          strokeWidth={1.8}
           className={`
             relative
             z-10
             h-4
             w-4
-            transition-transform
+            transition-all
             duration-300
-            ${open ? "rotate-180" : ""}
+            ${open ? "rotate-180 text-amber-600" : ""}
           `}
-          strokeWidth={1.8}
         />
       </button>
 
-      {/* Dropdown */}
+      {/* ================= Dropdown ================= */}
 
       <AnimatePresence>
         {open && (
           <motion.div
             initial={{
               opacity: 0,
-              y: 12,
-              scale: 0.96,
+              y: 18,
+              scale: 0.95,
             }}
             animate={{
               opacity: 1,
@@ -134,30 +169,55 @@ export default function ServicesDropdown() {
             }}
             exit={{
               opacity: 0,
-              y: 12,
-              scale: 0.96,
+              y: 18,
+              scale: 0.95,
             }}
             transition={{
-              duration: 0.22,
+              duration: 0.28,
               ease: [0.22, 1, 0.36, 1],
             }}
             className="
               absolute
               left-1/2
               top-full
-              mt-4
-              w-97.5
+              z-50
+              mt-5
+              w-[430px]
               -translate-x-1/2
-              rounded-3xl
-              border
-              border-border/60
-              bg-popover/80
-              p-3
-              shadow-xl
-              backdrop-blur-2xl
+              overflow-hidden
+              rounded-[30px]
+              p-4
             "
+            style={{
+              background:
+                "linear-gradient(180deg,rgba(255,255,255,.88),rgba(247,249,253,.74))",
+              backdropFilter: "blur(28px)",
+              border: "1px solid rgba(255,255,255,.55)",
+              boxShadow:
+                "0 30px 80px rgba(15,23,42,.14), inset 0 1px 0 rgba(255,255,255,.85)",
+            }}
           >
-            <div className="space-y-1">
+            {/* Decorative glow */}
+
+            <div
+              className="
+                absolute
+                -top-16
+                right-0
+                h-44
+                w-44
+                rounded-full
+                blur-3xl
+                opacity-70
+              "
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(212,175,55,.28), transparent 70%)",
+              }}
+            />
+
+            <div className="relative space-y-2">
+              {" "}
               {services.map(({ title, description, href, icon: Icon }) => (
                 <Link
                   key={title}
@@ -166,75 +226,123 @@ export default function ServicesDropdown() {
                       group
                       relative
                       flex
+                      items-center
                       gap-4
                       overflow-hidden
                       rounded-2xl
-                      p-3.5
-                      transition-default
-                      hover:bg-primary/10
+                      p-4
+                      transition-all
+                      duration-500
                     "
                 >
-                  {/* Left accent */}
+                  {/* Hover Glass Layer */}
 
-                  <span
+                  <motion.div
+                    className="
+                        absolute
+                        inset-0
+                        rounded-2xl
+                      "
+                    initial={{
+                      opacity: 0,
+                      scale: 0.98,
+                    }}
+                    whileHover={{
+                      opacity: 1,
+                      scale: 1,
+                    }}
+                    transition={{
+                      duration: 0.35,
+                    }}
+                    style={{
+                      background:
+                        "linear-gradient(180deg,rgba(255,255,255,.96),rgba(250,248,240,.88))",
+                      border: "1px solid rgba(212,175,55,.22)",
+                      boxShadow: "0 18px 36px rgba(212,175,55,.14)",
+                    }}
+                  />
+
+                  {/* Gold Accent */}
+
+                  <motion.span
                     className="
                         absolute
                         left-0
-                        top-0
-                        h-full
+                        top-3
+                        bottom-3
                         w-1
-                        scale-y-0
                         rounded-full
-                        bg-primary
-                        transition-transform
-                        duration-300
-                        group-hover:scale-y-100
+                        origin-center
                       "
+                    initial={{
+                      scaleY: 0,
+                    }}
+                    whileHover={{
+                      scaleY: 1,
+                    }}
+                    transition={{
+                      duration: 0.3,
+                    }}
+                    style={{
+                      background:
+                        "linear-gradient(180deg,#f5d76e,#d4af37,#f5d76e)",
+                      boxShadow: "0 0 14px rgba(212,175,55,.45)",
+                    }}
                   />
 
                   {/* Icon */}
 
-                  <div
+                  <motion.div
+                    whileHover={{
+                      y: -2,
+                      rotate: -5,
+                    }}
+                    transition={{
+                      duration: 0.25,
+                    }}
                     className="
+                        relative
+                        z-10
                         flex
-                        h-10
-                        w-10
+                        h-12
+                        w-12
                         shrink-0
                         items-center
                         justify-center
-                        rounded-xl
-                        border
-                        border-border/60
-                        bg-card
-                        transition-default
-                        group-hover:border-primary/30
-                        group-hover:bg-primary/10
+                        rounded-2xl
                       "
+                    style={{
+                      background:
+                        "radial-gradient(circle at top,rgba(255,255,255,.96),rgba(245,245,255,.78))",
+                      border: "1px solid rgba(212,175,55,.25)",
+                      boxShadow: "0 8px 18px rgba(15,23,42,.08)",
+                    }}
                   >
                     <Icon
                       className="
                           h-5
                           w-5
-                          text-primary
-                          transition-transform
+                          text-amber-600
+                          transition-all
                           duration-300
-                          group-hover:-translate-y-1
+                          group-hover:text-yellow-500
                         "
                       strokeWidth={1.8}
                     />
-                  </div>
+                  </motion.div>
 
-                  {/* Text */}
+                  {/* Content */}
 
-                  <div>
+                  <div className="relative z-10 flex-1">
                     <p
                       className="
-                          text-sm
-                          font-medium
-                          text-foreground
+                          text-[15px]
+                          font-semibold
+                          tracking-[-0.01em]
+                          text-slate-900
                           transition-colors
                           duration-300
-                          group-hover:text-primary
+                          group-hover:text-amber-700
                         "
                     >
                       {title}
@@ -243,14 +351,62 @@ export default function ServicesDropdown() {
                     <p
                       className="
                           mt-1
-                          text-xs
+                          text-[13px]
                           leading-relaxed
-                          text-muted
+                          text-slate-600
                         "
                     >
                       {description}
                     </p>
                   </div>
+
+                  {/* Arrow */}
+
+                  <motion.div
+                    className="relative z-10"
+                    whileHover={{
+                      x: 3,
+                    }}
+                    transition={{
+                      duration: 0.25,
+                    }}
+                  >
+                    <ChevronDown
+                      className="
+                          h-4
+                          w-4
+                          -rotate-90
+                          text-slate-400
+                          transition-colors
+                          duration-300
+                          group-hover:text-amber-500
+                        "
+                      strokeWidth={2}
+                    />
+                  </motion.div>
+
+                  {/* Gloss Sweep */}
+
+                  <motion.div
+                    className="
+                        absolute
+                        inset-y-0
+                        -left-24
+                        w-20
+                        skew-x-[-25deg]
+                      "
+                    style={{
+                      background:
+                        "linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent)",
+                    }}
+                    whileHover={{
+                      x: 520,
+                    }}
+                    transition={{
+                      duration: 0.9,
+                      ease: "easeOut",
+                    }}
+                  />
                 </Link>
               ))}
             </div>

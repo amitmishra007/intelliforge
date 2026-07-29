@@ -19,7 +19,7 @@ export default function NavLink({ href, children, icon: Icon }: Props) {
   return (
     <Link
       href={href}
-      className={`
+      className="
         group
         relative
         flex
@@ -29,142 +29,203 @@ export default function NavLink({ href, children, icon: Icon }: Props) {
         rounded-full
         px-5
         py-2.5
-        text-[15px]
-        font-medium
-        tracking-[-0.01em]
         transition-all
-        duration-300
-        ${
-          active
-            ? "text-foreground"
-            : "text-foreground/70 hover:text-foreground"
-        }
-      `}
+        duration-500
+      "
     >
-      {/* Premium glass hover layer */}
+      {/* ================= Background ================= */}
+
+      <motion.span
+        className="
+          absolute
+          inset-0
+          rounded-full
+        "
+        animate={{
+          opacity: active ? 1 : 0,
+        }}
+        transition={{ duration: 0.35 }}
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.58))",
+          backdropFilter: "blur(14px)",
+          border: "1px solid rgba(255,255,255,.45)",
+          boxShadow:
+            "0 10px 35px rgba(15,23,42,.08), inset 0 1px 1px rgba(255,255,255,.75)",
+        }}
+      />
+
+      {/* Hover glass */}
+
       <span
         className="
           absolute
           inset-0
           rounded-full
-          bg-linear-to-b
-          from-white/10
-          to-transparent
           opacity-0
-          transition-opacity
-          duration-300
-          group-hover:opacity-100
-        "
-      />
-
-      {/* Soft blue glow */}
-      <span
-        className="
-          absolute
-          inset-x-3
-          bottom-0
-          h-8
-          rounded-full
-          bg-primary/20
-          blur-xl
-          opacity-0
-          transition-opacity
+          transition-all
           duration-500
           group-hover:opacity-100
         "
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.18))",
+          backdropFilter: "blur(12px)",
+        }}
       />
 
-      {/* Border shine */}
+      {/* Gold glow */}
+
+      <motion.span
+        className="
+          absolute
+          left-1/2
+          bottom-0
+          h-8
+          w-14
+          -translate-x-1/2
+          rounded-full
+          blur-2xl
+        "
+        animate={{
+          opacity: active ? 0.35 : 0,
+        }}
+        transition={{ duration: 0.4 }}
+        style={{
+          background: "rgba(212,175,55,.65)",
+        }}
+      />
+
+      {/* Top gloss */}
+
       <span
         className="
           absolute
-          inset-0
+          left-3
+          right-3
+          top-0
+          h-px
           rounded-full
-          border
-          border-transparent
-          transition-all
+          bg-white/70
+          opacity-0
+          transition-opacity
           duration-300
-          group-hover:border-primary/20
+          group-hover:opacity-100
         "
       />
 
-      {/* Text */}
       {/* Icon */}
+
       {Icon && (
-        <Icon
-          className="
-      relative
-      z-10
-      mr-2
-      h-4
-      w-4
-      transition-transform
-      duration-300
-      group-hover:-translate-y-px
-    "
-          strokeWidth={1.8}
-        />
+        <motion.div
+          whileHover={{
+            y: -1,
+          }}
+          transition={{
+            duration: 0.25,
+          }}
+          className="relative z-20 mr-2"
+        >
+          <Icon
+            className={`h-4 w-4 transition-colors duration-300 ${
+              active
+                ? "text-amber-600"
+                : "text-slate-600 group-hover:text-amber-500"
+            }`}
+            strokeWidth={1.8}
+          />
+        </motion.div>
       )}
 
       {/* Text */}
-      <span
-        className="
-    relative
-    z-10
-    transition-transform
-    duration-300
-    group-hover:-translate-y-px
-  "
+
+      <motion.span
+        whileHover={{
+          y: -1,
+        }}
+        transition={{
+          duration: 0.25,
+        }}
+        className={`relative z-20 text-[15px] font-medium tracking-[-0.01em] transition-colors duration-300 ${
+          active
+            ? "text-slate-900"
+            : "text-slate-600 group-hover:text-slate-900"
+        }`}
       >
         {children}
-      </span>
+      </motion.span>
 
-      {/* Active indicator */}
+      {/* ================= Active Indicator ================= */}
+
       {active && (
-        <motion.span
-          layoutId="nav-active-indicator"
-          className="
-      absolute
-      bottom-1
-      left-1/2
-      h-0.75
-      w-8
-      -translate-x-1/2
-      overflow-hidden
-      rounded-full
-      bg-linear-to-r
-      from-primary
-      via-primary-hover
-      to-primary
-      shadow-[0_0_12px_var(--primary)]
-    "
+        <motion.div
+          layoutId="hero-nav-indicator"
           transition={{
             type: "spring",
-            stiffness: 400,
-            damping: 32,
+            stiffness: 420,
+            damping: 34,
+          }}
+          className="
+            absolute
+            left-1/2
+            -bottom-1.5
+            h-1.5
+            w-14
+            -translate-x-1/2
+            overflow-hidden
+            rounded-full
+          "
+          style={{
+            background: "linear-gradient(90deg,#f5d76e,#d4af37,#f5d76e)",
+            boxShadow:
+              "0 0 10px rgba(212,175,55,.35),0 0 30px rgba(212,175,55,.16)",
           }}
         >
-          {/* Inner light sweep */}
+          {/* Shine */}
+
           <motion.span
             className="
-        absolute
-        inset-0
-        rounded-full
-        bg-white/40
-      "
-            initial={{
-              x: "-100%",
+              absolute
+              inset-y-0
+              w-8
+              rounded-full
+            "
+            style={{
+              background:
+                "linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent)",
+              filter: "blur(2px)",
             }}
             animate={{
-              x: "100%",
+              x: ["-120%", "250%"],
             }}
             transition={{
-              duration: 1.5,
+              duration: 1.8,
               repeat: Infinity,
               ease: "linear",
             }}
           />
-        </motion.span>
+
+          {/* Breathing glow */}
+
+          <motion.span
+            className="
+              absolute
+              inset-0
+              rounded-full
+            "
+            style={{
+              background:
+                "linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,.55),rgba(255,255,255,.15))",
+            }}
+            animate={{
+              opacity: [0.4, 0.9, 0.4],
+            }}
+            transition={{
+              duration: 2.4,
+              repeat: Infinity,
+            }}
+          />
+        </motion.div>
       )}
     </Link>
   );
